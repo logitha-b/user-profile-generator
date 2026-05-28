@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFILE CARD GENERATOR</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <h1>USER PROFILE CARD GENERATOR</h1>
+    <form class="input" enctype="multipart/form-data" method="post">
+
+        <input type="text" name="name" placeholder="Enter name" class="input-name">
+
+        <textarea name="bio" placeholder="Enter biodata" class="input-bio">
+        </textarea>
+
+        <input type="file" placeholder="Drop your image" class="input-image" name="image">
+        <button>Create Profile</button>
+    </form>
+    {% if profile %}
+    <div class="card">
+        <img src="{{profile.image}}">
+        <h1>{{profile.name}}</h1>
+        <p>{{profile.bio}}</p>
+
+    </div>
+    {% endif %}
+</body>
+</html>
